@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portfolio | Shanaia T. Prades</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #e8ecf2;
+      font-family: 'Segoe UI', 'Inter', 'Helvetica Neue', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    /* Card style - clean white card like example */
+    .portfolio-card {
+      max-width: 680px;
+      width: 100%;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      padding: 2.5rem 2.5rem 2rem;
+      transition: all 0.2s;
+    }
+
+    /* Title at top - exactly like "STUDENT PORTFOLIO LANDING PAGE EXAMPLE" */
+    .example-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: #8ba0b0;
+      text-transform: uppercase;
+      border-bottom: 1.5px solid #eef2f6;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.8rem;
+    }
+
+    /* Welcome message */
+    .welcome {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #1f2e3a;
+      margin-bottom: 0.4rem;
+    }
+
+    .welcome span {
+      color: #2c6e9e;
+      font-weight: 800;
+    }
+
+    /* Section line */
+    .section {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #4f6f8a;
+      margin-bottom: 1.8rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid #eef2f6;
+      display: inline-block;
+    }
+
+    /* Button - clean and matches PDF button example */
+    .portfolio-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #1e3f54;
+      color: white;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+      font-family: inherit;
+      margin: 0.5rem 0 0.7rem 0;
+      text-decoration: none;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .portfolio-link:hover {
+      background: #0f3043;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+
+    .portfolio-link:active {
+      transform: translateY(1px);
+    }
+
+    /* File note - like the example's "(Matches 'portfolio.pdf'...)" */
+    .file-match {
+      font-size: 0.75rem;
+      color: #7e95a8;
+      background: #f7f9fc;
+      display: inline-block;
+      padding: 0.25rem 1rem;
+      border-radius: 30px;
+      font-family: 'Courier New', monospace;
+      margin-top: 0.2rem;
+    }
+
+    /* Footer with Daniel Golfeo and Creative PORTFOLIO */
+    .footer-signature {
+      margin-top: 2.2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #eef2f6;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .left-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #2c5e82;
+      letter-spacing: 0.3px;
+    }
+
+    .right-creative {
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: #6f8da8;
+      font-style: italic;
+    }
+
+    /* small adjustments for mobile */
+    @media (max-width: 550px) {
+      .portfolio-card {
+        padding: 1.5rem;
+      }
+      .welcome {
+        font-size: 1.3rem;
+      }
+      .portfolio-link {
+        padding: 0.7rem 1.5rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="portfolio-card">
+    <!-- Example label - exactly like reference -->
+    <div class="example-label">STUDENT PORTFOLIO LANDING PAGE EXAMPLE</div>
+
+    <!-- WELCOME! My Name is ... -->
+    <div class="welcome">
+      WELCOME! My Name is <span>Shanaia T. Prades</span>
+    </div>
+    <div class="section">
+      Section: BSIT - SOUTH S3
+    </div>
+
+    <!-- Clickable button to open portfolio (PowerPoint file) -->
+    <button id="openPortfolioBtn" class="portfolio-link">
+      📄 VIEW MY PORTFOLIO (PPT)
+    </button>
+
+    <!-- Note matches the style of "Matches 'portfolio.pdf' inside GitHub repository" -->
+    <div class="file-match">
+      📁 Matches 'MY PORTFOLIO.pptx' inside the GitHub repository
+    </div>
+
+    <!-- footer exactly like Daniel Golfeo + Creative PORTFOLIO -->
+    <div class="footer-signature">
+      <div class="left-name">Daniel Golfeo</div>
+      <div class="right-creative">✨ Creative PORTFOLIO ✨</div>
+    </div>
+  </div>
+
+  <script>
+    // Function to open the PowerPoint file: "MY PORTFOLIO.pptx"
+    // The file name matches exactly what appears in your screenshot: "MY PORTFOLIO"
+    const openPortfolioFile = () => {
+      // Use the exact filename from your repo/screenshot: "MY PORTFOLIO.pptx"
+      const pptFileName = 'MY PORTFOLIO.pptx';
+      
+      // Try to open the file in a new tab/window
+      // Browser will either download or open with PowerPoint/web viewer
+      window.open(pptFileName, '_blank');
+    };
+
+    // Attach click event to button
+    const btn = document.getElementById('openPortfolioBtn');
+    if (btn) {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openPortfolioFile();
+      });
+    }
+  </script>
+</body>
+</html>
